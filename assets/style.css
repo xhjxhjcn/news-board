@@ -1496,7 +1496,8 @@ html.is-embed .article-hero {
     align-items: stretch !important;
 }
 
-html.is-embed .hero-cover { width: 100% !important; }
+/* 嵌入时不要顶部大图：它就是第一条新闻的图（img01），下面条目里还会再出现一次 */
+html.is-embed .hero-cover { display: none !important; }
 html.is-embed .hero-date { margin-bottom: 4px !important; font-size: 11.5px !important; }
 html.is-embed .article-hero h1 { font-size: 21px !important; margin-bottom: 8px !important; }
 html.is-embed .hero-meta .src { font-size: 11.5px !important; }
