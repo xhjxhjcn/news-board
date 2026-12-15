@@ -33,7 +33,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from site_frame import (BRAND, CLOCK_SCRIPT,  # noqa: E402
-                        render_footer, render_header)
+                        EMBED_SCRIPT, render_footer, render_header)
 
 ROOT = Path(__file__).resolve().parent.parent
 ZAOCAN_DIR = ROOT / 'zaocan'
@@ -703,6 +703,7 @@ def render_page(d, quotes, buckets):
             note='数据来源：东方财富网、证券时报、上海证券报·中国证券网等公开信息，'
                  '版权归原作者所有，本页仅作个人投资参考，<strong>不构成任何投资建议</strong>。')),
         ('__CLOCK_SCRIPT__', CLOCK_SCRIPT),
+        ('__EMBED_SCRIPT__', EMBED_SCRIPT),
         ('__FOCUS__', xwlb_card),
         ('__QUOTES__', '\n'.join(quote_rows)),
         ('__SECTIONS__', '\n'.join(sections)),
@@ -717,6 +718,7 @@ PAGE_TEMPLATE = '''<!DOCTYPE html>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    __EMBED_SCRIPT__
     <title>__TITLE__</title>
     <meta name="description" content="__DATE_CN__ 市场要闻速览：宏观、公告与风险提示。">
     <link rel="stylesheet" href="assets/style.css">

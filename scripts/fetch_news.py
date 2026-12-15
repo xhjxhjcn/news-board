@@ -32,7 +32,8 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from site_frame import BRAND, CLOCK_SCRIPT, render_footer, render_header  # noqa: E402
+from site_frame import (BRAND, CLOCK_SCRIPT, EMBED_SCRIPT,  # noqa: E402
+                        render_footer, render_header)
 
 ROOT = Path(__file__).resolve().parent.parent
 NEWS_DIR = ROOT / 'xwlb'
@@ -208,6 +209,7 @@ def render_article(d, items, cover_local):
             note='内容来源：央视网《新闻联播》（tv.cctv.com），版权归原作者所有，'
                  '本站仅作个人学习摘要，每条均附原文链接。')),
         ('__CLOCK_SCRIPT__', CLOCK_SCRIPT),
+        ('__EMBED_SCRIPT__', EMBED_SCRIPT),
         ('__HERO_COVER__', hero_cover),
         ('__ITEMS__', '\n'.join(cards)),
     ]:
@@ -220,6 +222,7 @@ ARTICLE_TEMPLATE = '''<!DOCTYPE html>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    __EMBED_SCRIPT__
     <title>__TITLE__</title>
     <meta name="description" content="__DATE_CN__《新闻联播》主要内容图文摘要，共 __COUNT__ 条，来源央视网。">
     <link rel="stylesheet" href="../assets/style.css">

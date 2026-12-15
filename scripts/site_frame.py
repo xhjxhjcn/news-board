@@ -118,6 +118,16 @@ def render_footer(note=''):
     )
 
 
+# 嵌入模式引导脚本：被其他站（如 hot.xhja.cn 首页左栏）用 iframe 挂载时，
+# 或者 URL 带 ?embed=1 时，给 <html> 加 is-embed，CSS 据此隐藏本页顶栏 / 页脚。
+EMBED_SCRIPT = (
+    '<script>(function(){try{var inFrame=window.self!==window.top;'
+    'var flag=/[?&]embed=1(?:&|$)/.test(location.search);'
+    'if(inFrame||flag)document.documentElement.classList.add("is-embed");'
+    '}catch(e){document.documentElement.classList.add("is-embed");}})();</script>'
+)
+
+
 # 顶栏时钟：只更新 DOM，页面无对应节点时静默跳过
 CLOCK_SCRIPT = '''(function () {
   function pad(n) { return n < 10 ? '0' + n : '' + n; }

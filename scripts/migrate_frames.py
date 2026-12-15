@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from site_frame import CLOCK_SCRIPT, render_footer, render_header  # noqa: E402
+from site_frame import CLOCK_SCRIPT, EMBED_SCRIPT, render_footer, render_header  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 STATS_LINE = '<script defer src="https://api.xhja.cn/stats.js?site=news"></script>'
@@ -32,6 +32,9 @@ CLOCK_BLOCK_RE = re.compile(
 # 更老的页面（顶底栏还没有注释锚点）——只在兼容分支用到
 OLD_HEADER_RE = re.compile(r'[ \t]*<header class="topbar">.*?</header>\n?', re.S)
 OLD_FOOTER_RE = re.compile(r'[ \t]*<footer class="(?:page-footer|zc-footer)">.*?</footer>\n?', re.S)
+
+# 嵌入模式引导脚本已经插到 <head> 里的骨架（新版页面）：以它作为唯一标记
+EMBED_MARK = 'xhj-embed-height'
 
 # 当前频道 key：首页是 home，xwlb/ 下都是 xwlb
 CUR = {'index.html': 'home'}
@@ -80,6 +83,13 @@ def migrate(text, cur):
     # 4) 统计脚本兜底：老页面漏挂的统一补上
     if STATS_LINE not in text:
         text = text.replace('</body>', '    %s\n</body>' % STATS_LINE, 1)
+
+    # 5) 嵌入模式引导脚本：<head> 里没有的补上（插在 </title> 之后）
+    if EMBED_MARK not in text:
+        if '</title>' in text:
+            text = text.replace('</title>', '</title>\n    %s' % EMBED_SCRIPT, 1)
+        elif '<head>' in text:
+            text = text.replace('<head>', '<head>\n    %s' % EMBED_SCRIPT, 1)
 
     return None if text == orig else text
 

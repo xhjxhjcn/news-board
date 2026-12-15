@@ -1468,3 +1468,58 @@ main .news-title a:hover {
   .xhja-mail{color:#8b8ea3} .xhja-mail a{color:#7ec8f5}
   .xhja-icp{color:#8b8ea3} .xhja-icp a:hover{color:#7ec8f5}
 }
+
+/* ===== 嵌入模式（被 hot.xhja.cn 首页左栏 iframe 挂载 / URL 带 ?embed=1） =====
+   site_frame.py 的 EMBED_SCRIPT 给 <html> 加 .is-embed；
+   这里把对方站点自己的顶栏、页脚、面包屑去掉，正文按窄栏重排。
+   不是嵌入时这些规则一条都不生效，独立访问保持原样。 */
+html.is-embed body { background: #fff; }
+html.is-embed .site-top,
+html.is-embed .site-footer,
+html.is-embed .crumb,
+html.is-embed .xhja-mail,
+html.is-embed #tech-canvas { display: none !important; }
+
+html.is-embed main {
+    padding-top: 0 !important;
+    max-width: none !important;
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+    padding-bottom: 18px !important;
+}
+
+html.is-embed .article-hero {
+    gap: 14px !important;
+    padding: 14px 0 12px !important;
+    margin-bottom: 2px !important;
+    flex-direction: column-reverse !important;
+    align-items: stretch !important;
+}
+
+html.is-embed .hero-cover { width: 100% !important; }
+html.is-embed .hero-date { margin-bottom: 4px !important; font-size: 11.5px !important; }
+html.is-embed .article-hero h1 { font-size: 21px !important; margin-bottom: 8px !important; }
+html.is-embed .hero-meta .src { font-size: 11.5px !important; }
+html.is-embed .pill { font-size: 11px !important; padding: 1px 7px !important; }
+
+html.is-embed .news-card {
+    flex-direction: column !important;
+    gap: 10px !important;
+    padding: 14px 0 !important;
+}
+
+html.is-embed .news-media { width: 100% !important; }
+html.is-embed .news-title { font-size: 15.5px !important; line-height: 1.5 !important; margin-bottom: 6px !important; }
+html.is-embed .news-meta { font-size: 11.5px !important; margin-bottom: 6px !important; }
+html.is-embed .news-lead { font-size: 13px !important; line-height: 1.75 !important; text-align: left !important; }
+html.is-embed .news-no { top: 8px; left: 8px; width: 22px; height: 22px; font-size: 11px; }
+
+/* 嵌入时顶栏已隐藏，列表页 / 首页的顶部留白同步收掉 */
+html.is-embed .page-main,
+html.is-embed .portal { padding-top: 14px !important; }
+
+/* 列表页的两栏（主栏 + 侧栏）在窄栏里直接叠成单栏 */
+html.is-embed .portal { grid-template-columns: minmax(0, 1fr) !important; gap: 18px !important; }
+html.is-embed .portal-side { position: static !important; }
+html.is-embed .featured-card,
+html.is-embed .lead { grid-template-columns: minmax(0, 1fr) !important; }
