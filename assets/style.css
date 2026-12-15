@@ -1505,15 +1505,17 @@ html.is-embed .pill { font-size: 11px !important; padding: 1px 7px !important; }
 
 html.is-embed .news-card {
     flex-direction: column !important;
-    gap: 10px !important;
-    padding: 14px 0 !important;
+    gap: 12px !important;
+    padding: 16px 0 !important;
 }
 
-html.is-embed .news-media { width: 100% !important; }
-html.is-embed .news-title { font-size: 15.5px !important; line-height: 1.5 !important; margin-bottom: 6px !important; }
-html.is-embed .news-meta { font-size: 11.5px !important; margin-bottom: 6px !important; }
-html.is-embed .news-lead { font-size: 13px !important; line-height: 1.75 !important; text-align: left !important; }
-html.is-embed .news-no { top: 8px; left: 8px; width: 22px; height: 22px; font-size: 11px; }
+/* 图片不再铺满整栏（大屏 16:9 会高到 600px，把文字挤到一屏外）；
+   窄 iframe / 手机上下排、图片限宽，宽 iframe 见下面的横向排布 */
+html.is-embed .news-media { width: 100% !important; max-width: 520px !important; }
+html.is-embed .news-title { font-size: 17px !important; line-height: 1.5 !important; margin-bottom: 7px !important; }
+html.is-embed .news-meta { font-size: 12px !important; margin-bottom: 7px !important; }
+html.is-embed .news-lead { font-size: 14.5px !important; line-height: 1.8 !important; text-align: left !important; }
+html.is-embed .news-no { top: 8px; left: 8px; width: 23px; height: 23px; font-size: 11.5px; }
 
 /* 嵌入时顶栏已隐藏，列表页 / 首页的顶部留白同步收掉 */
 html.is-embed .page-main,
@@ -1524,3 +1526,32 @@ html.is-embed .portal { grid-template-columns: minmax(0, 1fr) !important; gap: 1
 html.is-embed .portal-side { position: static !important; }
 html.is-embed .featured-card,
 html.is-embed .lead { grid-template-columns: minmax(0, 1fr) !important; }
+
+/* 宽 iframe（>=760px，对应 hot 首页「宽屏模式」）：图片放大文字旁边，字号再提一档，
+   避免 1000px 宽时整屏都是一张图。这里 media query 量的是 iframe 自己的视口宽度。 */
+@media (min-width: 760px) {
+    html.is-embed .article-hero { padding: 16px 0 14px !important; }
+    html.is-embed .hero-date { font-size: 12.5px !important; }
+    html.is-embed .article-hero h1 { font-size: 26px !important; margin-bottom: 10px !important; }
+    html.is-embed .hero-meta .src { font-size: 12.5px !important; }
+    html.is-embed .pill { font-size: 12px !important; padding: 2px 8px !important; }
+
+    html.is-embed .news-card {
+        flex-direction: row !important;
+        align-items: flex-start !important;
+        gap: 20px !important;
+        padding: 20px 0 !important;
+    }
+    html.is-embed .news-media { width: 320px !important; max-width: 40% !important; }
+    html.is-embed .news-body { flex: 1 1 auto !important; min-width: 0 !important; }
+    html.is-embed .news-title { font-size: 21px !important; line-height: 1.45 !important; margin-bottom: 8px !important; }
+    html.is-embed .news-meta { font-size: 12.5px !important; margin-bottom: 8px !important; }
+    html.is-embed .news-lead { font-size: 15.5px !important; line-height: 1.85 !important; }
+    html.is-embed .news-no { top: 10px; left: 10px; width: 26px; height: 26px; font-size: 12px; }
+}
+
+@media (min-width: 1100px) {
+    html.is-embed .news-title { font-size: 22px !important; }
+    html.is-embed .news-lead { font-size: 16px !important; }
+    html.is-embed .news-media { width: 360px !important; }
+}
